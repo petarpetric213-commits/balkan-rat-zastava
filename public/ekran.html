@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balkanski kup – ekran</title>
+<link rel="stylesheet" href="ekran.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="srb" viewBox="0 0 90 60"><rect width="90" height="20" fill="#c6363c"/><rect y="20" width="90" height="20" fill="#0c4076"/><rect y="40" width="90" height="20" fill="#fff"/><rect x="22" y="13" width="16" height="22" rx="3" fill="#c6363c" stroke="#e8c45a" stroke-width="2"/><path d="M24 10 h12 l-2 4 h-8z" fill="#e8c45a"/></symbol>
+<symbol id="hrv" viewBox="0 0 90 60"><rect width="90" height="20" fill="#ff0000"/><rect y="20" width="90" height="20" fill="#fff"/><rect y="40" width="90" height="20" fill="#171796"/><g transform="translate(37 16)"><rect width="16" height="20" fill="#fff" stroke="#171796" stroke-width="1"/><path d="M0 0h4v4H0zM8 0h4v4H8zM4 4h4v4H4zM12 4h4v4h-4zM0 8h4v4H0zM8 8h4v4H8zM4 12h4v4H4zM12 12h4v4h-4zM0 16h4v4H0zM8 16h4v4H8z" fill="#f00"/></g></symbol>
+<symbol id="bih" viewBox="0 0 90 60"><rect width="90" height="60" fill="#002395"/><path d="M24 0 h40 v60z" fill="#fecb00"/><g fill="#fff"><circle cx="18" cy="4" r="3"/><circle cx="24" cy="12" r="3"/><circle cx="30" cy="20" r="3"/><circle cx="36" cy="28" r="3"/><circle cx="42" cy="36" r="3"/><circle cx="48" cy="44" r="3"/><circle cx="54" cy="52" r="3"/></g></symbol>
+<symbol id="mne" viewBox="0 0 90 60"><rect width="90" height="60" fill="#d4af37"/><rect x="4" y="4" width="82" height="52" fill="#c40308"/><path d="M45 16 l10 8 -4 14 h-12 l-4 -14z" fill="#d4af37"/><circle cx="45" cy="13" r="4" fill="#d4af37"/></symbol>
+<symbol id="mkd" viewBox="0 0 90 60"><rect width="90" height="60" fill="#d20000"/><g fill="#ffe600"><path d="M0 0 L40 26 L36 30z M90 0 L50 26 L54 30z M0 60 L40 34 L36 30z M90 60 L50 34 L54 30z M41 0 h8 l-4 24z M41 60 h8 l-4 -24z M0 25 v10 l36 -5z M90 25 v10 l-36 -5z"/><circle cx="45" cy="30" r="9" stroke="#d20000" stroke-width="2"/></g></symbol>
+<symbol id="slo" viewBox="0 0 90 60"><rect width="90" height="20" fill="#fff"/><rect y="20" width="90" height="20" fill="#0000ff"/><rect y="40" width="90" height="20" fill="#ff0000"/><path d="M18 10 h18 v14 q0 10 -9 13 q-9 -3 -9 -13z" fill="#0000ff" stroke="#ff0000" stroke-width="2"/><path d="M20 26 l4 -6 3 4 3 -4 4 6z" fill="#fff"/></symbol>
+</defs></svg>
+<div id="scena">
+  <canvas id="nebo" width="1080" height="1920"></canvas>
+  <div id="vrh">
+    <div id="runda"><small>trka</small><b>#0</b></div>
+    <div id="naslov"><span id="naslovTekst">🏆 BALKANSKI KUP</span><small id="podnaslov">TRKA ZASTAVA</small></div>
+    <div id="sat"><b>3:00</b><small>do kraja</small></div>
+  </div>
+  <div id="aiOznaka">🤖 AI spiker · live vodi čovek iza kamere</div>
+
+  <div id="meni"><div id="meniTekst"></div></div>
+
+  <div id="staza">
+    <div class="ciljLinija"></div><div class="ciljTxt">CILJ</div>
+    <div id="trake"></div>
+  </div>
+
+  <div id="cilj"><div class="cTekst">⭐ Zajednički cilj → <b>ZLATNI MINUT</b> (svi pokloni ×2)</div><div class="cTraka"><i></i><span></span></div></div>
+
+  <div id="kako">
+    <div class="k"><b>1</b><span>Napiši <u>svoju zemlju</u> u komentar</span></div>
+    <div class="k"><b>2</b><span>🎁 Poklon gura <u>tvoju zastavu</u></span></div>
+    <div class="k"><b>3</b><span>👆 Tapkanje gura korak po korak</span></div>
+  </div>
+
+  <div id="spiker"><div class="mik">🎙️</div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div><div id="balonTekst">Dobro došli na Balkanski kup!</div></div>
+
+  <div id="feed"></div>
+  <div id="pehari"></div>
+
+  <div id="zlatno" class="skriven"><b>⭐ ZLATNI MINUT ⭐</b><span>svi pokloni guraju DUPLO · <i id="zlatnoSek">60</i> s</span></div>
+  <div id="raketa" class="skriven">🚀</div>
+  <div id="mega" class="skriven"><div class="mNaslov">🌟 MEGA POKLON 🌟</div><div class="mIme"></div><div class="mPoklon"></div></div>
+  <div id="pobednik" class="skriven"><div class="pTitula">🏆 POBEDNIK 🏆</div><svg class="pZastava" viewBox="0 0 90 60"><use href="#srb"/></svg><div class="pIme"></div><div class="pKralj"></div></div>
+  <div id="pauza" class="skriven"><div class="pzNaslov">👑 ZID SLAVNIH – ovaj mesec</div><div id="pzLista"></div><div id="pzSledeca">Nova trka uskoro!</div></div>
+
+  <div id="veza" style="display:none">⚠️ Nema veze sa programom – da li je crni prozor upaljen?</div>
+  <button id="zvukDugme" style="display:none">🔊 Klikni ovde da se čuje glas</button>
+</div>
+<script src="ekran.js"></script>
+</body>
+</html>

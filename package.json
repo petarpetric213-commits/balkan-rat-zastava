@@ -1,0 +1,21 @@
+{
+  "name": "balkanski-kup-live",
+  "version": "1.0.0",
+  "description": "Balkanski kup: trka zastava za TikTok LIVE – pokloni i tapkanje guraju zastavu tvoje zemlje",
+  "type": "module",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "msedge-tts": "^2.1.1",
+    "tiktok-live-connector": "2.6.0",
+    "ws": "^8.23.2"
+  }
+}

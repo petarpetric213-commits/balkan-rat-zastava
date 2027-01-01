@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balkanski kup – kontrolna tabla</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', 'Inter', Arial, sans-serif; background: #24161f; color: #f6eef0; }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 22px; background: #8e1414; border-bottom: 4px solid #ffd54a; }
+  header h1 { margin: 0; font-size: 24px; }
+  header .vazno { margin-left: auto; font-size: 14px; opacity: .85; }
+  main { display: grid; grid-template-columns: minmax(440px, 1fr) 380px; gap: 20px; padding: 20px; }
+  section { background: #33202b; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; border: 1px solid #55303f; }
+  h2 { margin: 0 0 12px; font-size: 18px; color: #ffd54a; }
+  .status { display: grid; grid-template-columns: 150px 1fr; gap: 8px 12px; font-size: 15px; }
+  .ok { color: #7dff9b; } .lose { color: #ff8a8a; } .zuto { color: #ffd54a; }
+  .dugmad { display: flex; flex-wrap: wrap; gap: 10px; }
+  button { font: inherit; font-size: 15px; font-weight: 700; padding: 11px 15px; border-radius: 10px; border: none; cursor: pointer; background: #6b3a4d; color: #fff; }
+  button:hover { filter: brightness(1.15); }
+  button.velik { font-size: 20px; padding: 16px 22px; }
+  button.zeleno { background: #1c9a55; } button.crveno { background: #b8323a; } button.zuto { background: #c99a1a; color: #24161f; } button.sivo { background: #5d4b54; }
+  .red { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+  input, select { font: inherit; font-size: 15px; padding: 9px 11px; border-radius: 8px; border: 1px solid #6b4a59; background: #24161f; color: #fff; }
+  input.siroko { flex: 1; min-width: 180px; }
+  .pomoc { font-size: 13px; opacity: .75; margin-top: 8px; line-height: 1.45; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { padding: 5px 4px; border-bottom: 1px solid #55303f; text-align: left; }
+  .pregled { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; border: 3px solid #ffd54a; background: #000; }
+  .pregled iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  code { background: #24161f; padding: 2px 6px; border-radius: 6px; }
+  .prekidaci { display: flex; flex-direction: column; gap: 10px; }
+  .prekidac { display: flex; align-items: center; gap: 12px; }
+  .prekidac button { min-width: 140px; }
+  .prekidac button.ukljuceno { background: #1c9a55; } .prekidac button.iskljuceno { background: #5d4b54; }
+  .prekidac small { display: block; opacity: .7; font-size: 13px; }
+  .podesavanja h3 { margin: 14px 0 6px; font-size: 15px; color: #ffd54a; }
+  .podesavanja label { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 0; border-bottom: 1px solid #ffffff12; }
+  .podesavanja input { width: 120px; text-align: right; }
+  .podesavanja input.izmenjeno, .mapa input.izmenjeno, .mapa select.izmenjeno { outline: 2px solid #ffd54a; }
+  .mapa input { width: 100%; padding: 6px 8px; font-size: 14px; }
+  .mapa input.e { width: 56px; text-align: center; } .mapa input.c { width: 70px; text-align: right; }
+  .mapa select { padding: 6px; font-size: 14px; }
+  .zemljeTest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .zemljeTest button { font-size: 14px; padding: 9px 8px; }
+  .tiktokIme { margin-top: 14px; padding-top: 12px; border-top: 1px solid #ffffff22; }
+  .tiktokIme div { display: flex; gap: 8px; }
+  .tiktokIme input { flex: 1; font-size: 17px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏆 Balkanski kup – kontrolna tabla</h1>
+  <span class="vazno">Ova stranica je samo za tebe. Gledaoci vide samo <code>ekran.html</code>.</span>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>Stanje</h2>
+      <div class="status">
+        <span>Veza sa programom</span><b id="sVeza" class="lose">nema</b>
+        <span>TikTok</span><b id="sTikTok">–</b>
+        <span>Gledalaca</span><b id="sGledaoci">–</b>
+        <span>Glas</span><b id="sGlas">–</b>
+        <span>Trka</span><b id="sFaza">–</b>
+        <span>Zajednički cilj</span><b id="sDzak">–</b>
+        <span>Probni gledaoci</span><b id="sBot">isključeni</b>
+      </div>
+      <div class="tiktokIme">
+        <label for="tiktokIme">Tvoje TikTok ime (bez @)</label>
+        <div><input id="tiktokIme" placeholder="npr. balkancliip" autocomplete="off" spellcheck="false"><button id="dTikTok" class="zeleno">💾 Sačuvaj i poveži</button></div>
+        <small id="tiktokPoruka" class="pomoc"></small>
+      </div>
+    </section>
+
+    <section>
+      <h2>Upravljanje</h2>
+      <div class="dugmad">
+        <button class="velik zeleno" data-k="start">▶️ Pokreni trku</button>
+        <button class="velik zuto" data-k="pauza">⏸️ Pauza</button>
+        <button class="velik zeleno" data-k="nastavi">⏯️ Nastavi</button>
+        <button class="velik" data-k="dalje">⏭️ Završi trku / sledeća</button>
+        <button class="velik" id="dJaPricam">🎙️ Ja pričam</button>
+      </div>
+      <div class="dugmad" style="margin-top:10px">
+        <button class="sivo" data-k="zaustavi">⏹️ Zaustavi (nazad na čekanje)</button>
+        <button class="crveno" id="dReset">🧹 Novo veče (briše pehare i cilj)</button>
+        <button class="sivo" onclick="window.open('/izvestaj','_blank')">📊 Izveštaj (ovaj live)</button>
+        <button class="sivo" data-k="sacuvajIzvestaj">💾 Sačuvaj izveštaj</button>
+      </div>
+      <div class="red">
+        <input id="reci" class="siroko" placeholder="Spiker da kaže ovo…" maxlength="400">
+        <button id="dReci">🗣️ Reci</button>
+      </div>
+      <p class="pomoc"><b>🎙️ Ja pričam</b> – spiker odmah ućuti dok ti pričaš uživo (trka ide dalje). Kad završiš, klikni <b>✅ Gotovo, spiker nastavlja</b>.</p>
+      <p class="pomoc">Trka sama kreće ~20 s pošto upališ live (ako je uključeno „Sam kreni“), i staje kad se live završi. Posle svake trke dolazi proslava pa nova trka.</p>
+    </section>
+
+    <section>
+      <h2>🧪 Proba (bez TikTok-a)</h2>
+      <div class="dugmad">
+        <button id="dBot" class="zeleno">🤖 Probni gledaoci: uključi</button>
+        <button data-k="testLiveStart">🔴 Probno: live počeo</button>
+        <button data-k="testLiveKraj">⬛ Probno: live završen</button>
+      </div>
+      <div class="red">
+        <input id="tIme" placeholder="ime (prazno = nasumično)" style="width:220px">
+        <button id="tUlazak">👋 Ulazak</button>
+      </div>
+      <div class="red">
+        <input id="tKom" class="siroko" placeholder="komentar, npr. Srbija ili pozdrav za mamu">
+        <button id="tKomDugme">💬 Pošalji komentar</button>
+      </div>
+      <p class="pomoc">Ulazak u tim (komentar sa zemljom):</p>
+      <div class="zemljeTest" id="zemljeTest"></div>
+      <div class="red">
+        <input id="tPoklonIme" placeholder="poklon, npr. Ruža" style="width:220px">
+        <input id="tPoklonCoins" type="number" min="1" value="30" style="width:90px"> coina
+        <button id="tPoklon">🎁 Pošalji</button>
+      </div>
+      <div class="dugmad" id="brziPokloni">
+        <button data-p="Ruža" data-c="1">🌹 Ruža (1)</button>
+        <button data-p="Krofna" data-c="30">🍩 Turbo (30)</button>
+        <button data-p="Raketa" data-c="99">🚀 Raketa (99)</button>
+        <button data-p="Lav" data-c="500">🦁 MEGA (500)</button>
+        <button id="tTap">👆 Tapkanje ×50</button>
+      </div>
+      <p class="pomoc">Probni poklon ide gledaocu iz polja „ime“. Prvo mu pošalji komentar sa zemljom (npr. Srbija) – inače poklon čeka dok ne izabere zemlju.</p>
+    </section>
+
+  </div>
+
+  <div>
+    <section>
+      <h2>Pregled ekrana</h2>
+      <div class="pregled"><iframe src="ekran.html?zvuk=0" title="pregled"></iframe></div>
+      <p class="pomoc">Ekran za OBS / TikTok LIVE Studio: <code id="adresa">http://localhost:3003/ekran.html</code> (1080 × 1920).</p>
+    </section>
+    <section>
+      <h2>💬 Spiker i automatika</h2>
+      <div class="prekidaci" id="prekidaci"></div>
+    </section>
+    <section class="podesavanja">
+      <h2>⚙️ Podešavanja</h2>
+      <div id="podesavanja"></div>
+      <div class="red"><button id="dPodesavanja" class="zeleno">💾 Sačuvaj podešavanja</button></div>
+    </section>
+    <section>
+      <h2>🏆 Pobede večeras</h2>
+      <table id="pobede"></table>
+      <h3 style="color:#ffd54a">Najveći navijači</h3>
+      <table id="navijaci"></table>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let ws = null;
+  let p = null;
+  const posalji = (o) => ws && ws.readyState === 1 && ws.send(JSON.stringify(o));
+  const ZEM = { srb: 'Srbija', hrv: 'Hrvatska', bih: 'BiH', mne: 'C. Gora', mkd: 'Makedonija', slo: 'Slovenija' };
+  $('adresa').textContent = `${location.origin}/ekran.html`;
+
+  document.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => posalji({ komanda: b.dataset.k })));
+  $('dReset').onclick = () => { if (confirm('Novo veče: brišu se pehari, cilj i navijači. Sigurno?')) posalji({ komanda: 'resetVece' }); };
+  $('dReci').onclick = () => { const t = $('reci').value.trim(); if (t) { posalji({ komanda: 'reci', tekst: t }); $('reci').value = ''; } };
+  $('dBot').onclick = () => posalji({ komanda: p?.server.testBot ? 'testBotStop' : 'testBotStart' });
+  const ime = () => $('tIme').value.trim();
+  $('tUlazak').onclick = () => posalji({ komanda: 'testUlazak', ime: ime() });
+  $('tKomDugme').onclick = () => { const t = $('tKom').value.trim(); if (t) posalji({ komanda: 'testKomentar', ime: ime(), tekst: t }); };
+  document.querySelectorAll('#brziPokloni [data-p]').forEach((b) => { b.onclick = () => posalji({ komanda: 'testPoklon', ime: ime(), poklon: b.dataset.p, coins: Number(b.dataset.c) }); });
+  $('tTap').onclick = () => posalji({ komanda: 'testTapkanje', ime: ime(), broj: 50 });
+  $('tPoklon').onclick = () => posalji({ komanda: 'testPoklon', ime: ime(), poklon: $('tPoklonIme').value.trim() || 'Ruža', coins: Number($('tPoklonCoins').value) || 1 });
+  $('dTikTok').onclick = () => { posalji({ komanda: 'tiktokIme', ime: $('tiktokIme').value }); $('tiktokPoruka').textContent = 'Sačuvano – povezujem se…'; };
+
+  // ---- navijanje komentarom (proba)
+  const KOM = { srb: 'Srbija', hrv: 'Hrvatska', bih: 'BiH', mne: 'Crna Gora', mkd: 'Makedonija', slo: 'Slovenija' };
+  $('zemljeTest').innerHTML = Object.entries(KOM).map(([z, t]) => `<button data-t="${t}">💬 ${t}</button>`).join('');
+  $('zemljeTest').querySelectorAll('button').forEach((b) => b.onclick = () => posalji({ komanda: 'testKomentar', ime: ime(), tekst: b.dataset.t }));
+  $('dJaPricam').onclick = () => posalji({ komanda: 'jaPricam', v: !p?.stanje.jaPricam });
+
+  // ---- podešavanja
+  let podKljuc = '';
+  function crtajPodesavanja(pod) {
+    const k = JSON.stringify(pod);
+    if (k === podKljuc || document.querySelector('.podesavanja .izmenjeno')) return;
+    podKljuc = k;
+    const grupe = {};
+    for (const [kljuc, d] of Object.entries(pod)) (grupe[d.grupa] ||= []).push([kljuc, d]);
+    $('podesavanja').innerHTML = Object.entries(grupe).map(([g, l]) => `<h3>${esc(g)}</h3>${l.map(([kljuc, d]) =>
+      `<label>${esc(d.opis)}<input data-p="${kljuc}" type="number" step="${d.decimalno ? '0.1' : '1'}" min="${d.min}" max="${d.max}" value="${d.vrednost}"></label>`).join('')}`).join('');
+    $('podesavanja').querySelectorAll('input').forEach((el) => el.addEventListener('input', () => el.classList.add('izmenjeno')));
+  }
+  $('dPodesavanja').onclick = () => {
+    const izmene = {};
+    $('podesavanja').querySelectorAll('input').forEach((el) => { izmene[el.dataset.p] = el.value; el.classList.remove('izmenjeno'); });
+    podKljuc = '';
+    posalji({ komanda: 'podesavanja', izmene });
+  };
+
+  const FAZE = { cekanje: 'čeka start', trka: 'trka u toku', cilj: 'proslava pobednika', pauza: 'pauza do sledeće trke' };
+  function crtaj() {
+    const s = p.stanje; const sv = p.server;
+    $('sTikTok').textContent = sv.tiktok;
+    $('sTikTok').className = /povezano na/.test(sv.tiktok) ? 'ok' : 'zuto';
+    $('sGledaoci').textContent = sv.gledaoci || '–';
+    $('sGlas').textContent = sv.glas + (sv.glasGreska ? ` (greška: ${sv.glasGreska})` : '');
+    $('sGlas').className = sv.glasGreska ? 'lose' : 'ok';
+    $('sFaza').textContent = `#${s.trka} · ${FAZE[s.faza] || s.faza}${s.pauzirano ? ' (PAUZIRANO)' : ''} · ${Math.ceil(s.preostaloMs / 1000)} s`;
+    $('sDzak').textContent = s.dzak.ukljucen ? `${s.dzak.coins} / ${s.dzak.cilj} coina (zlatni minut ${s.dzak.puta}×)` : 'isključen';
+    $('sBot').textContent = sv.testBot ? 'uključeni' : 'isključeni';
+    $('dBot').textContent = sv.testBot ? '🤖 Probni gledaoci: isključi' : '🤖 Probni gledaoci: uključi';
+    if (document.activeElement !== $('tiktokIme')) $('tiktokIme').value = sv.tiktokKorisnik || '';
+    $('prekidaci').innerHTML = sv.prekidaci.map((x) => `<div class="prekidac"><button data-p="${x.kljuc}" data-v="${x.vrednost ? 1 : 0}" class="${x.vrednost ? 'ukljuceno' : 'iskljuceno'}">${x.vrednost ? '✅ Uključeno' : '⛔ Isključeno'}</button><span>${esc(x.opis)}<small>${esc(x.pomoc)}</small></span></div>`).join('');
+    $('prekidaci').querySelectorAll('button').forEach((b) => b.onclick = () => posalji({ komanda: 'prekidac', kljuc: b.dataset.p, vrednost: b.dataset.v !== '1' }));
+    $('dJaPricam').textContent = s.jaPricam ? '✅ Gotovo, spiker nastavlja' : '🎙️ Ja pričam';
+    $('dJaPricam').className = `velik ${s.jaPricam ? 'crveno' : ''}`;
+    crtajPodesavanja(p.podesivo);
+    $('pobede').innerHTML = [...s.zemlje].sort((a, b) => b.pobede - a.pobede).map((z) => `<tr><td>${esc(z.ime)}</td><td>${z.navijaca} navijača</td><td class="zuto"><b>${z.pobede}</b></td></tr>`).join('');
+    $('navijaci').innerHTML = sv.navijaci.length
+      ? sv.navijaci.map((x) => `<tr><td>${esc(x.ime)}</td><td>${x.zemlja ? ZEM[x.zemlja] : '–'}</td><td>${x.komentara} kom. · +${x.koraci}</td></tr>`).join('')
+      : '<tr><td>još nema</td></tr>';
+  }
+
+  function povezi() {
+    ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
+    ws.onopen = () => { $('sVeza').textContent = 'radi'; $('sVeza').className = 'ok'; };
+    ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.tip === 'stanje') { p = m; crtaj(); } };
+    ws.onclose = () => { $('sVeza').textContent = 'nema – da li je crni prozor upaljen?'; $('sVeza').className = 'lose'; setTimeout(povezi, 1500); };
+  }
+  povezi();
+})();
+</script>
+</body>
+</html>

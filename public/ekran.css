@@ -1,0 +1,122 @@
+/* Balkanski kup – ekran 1080 x 1920 (TikTok LIVE Studio / OBS izvor) */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: 'Segoe UI', 'Nunito', Arial, sans-serif; }
+#scena { position: absolute; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; color: #fff;
+  background: radial-gradient(ellipse at 50% 0%, #1f5fb8 0%, #0b2a5c 45%, #061533 100%); }
+body.providno, body.providno #scena { background: transparent; }
+#scena > div, #scena > canvas, #scena > button { position: absolute; }
+#nebo { left: 0; top: 0; pointer-events: none; z-index: 30; }
+.skriven { display: none !important; }
+#scena.tres { animation: tres .45s linear 2; }
+@keyframes tres { 0%,100% { transform-origin: 0 0; translate: 0 0; } 25% { translate: -10px 6px; } 50% { translate: 10px -6px; } 75% { translate: -6px -4px; } }
+
+/* vrh */
+#vrh { left: 24px; top: 24px; width: 1032px; height: 150px; display: flex; align-items: center; gap: 16px; }
+#runda, #sat { width: 170px; height: 140px; border-radius: 26px; background: rgba(0,0,0,.35); border: 4px solid #ffd54a; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#runda small, #sat small { font-size: 24px; font-weight: 800; opacity: .8; text-transform: uppercase; }
+#runda b, #sat b { font-size: 58px; font-weight: 900; line-height: 1; }
+#sat.hitno { border-color: #ff5252; animation: puls .6s infinite; }
+#naslov { flex: 1; height: 140px; border-radius: 26px; background: linear-gradient(180deg, #ffe27a, #e0a800); color: #3a2400; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 0 #8a5a00; }
+#naslovTekst { white-space: nowrap; font-size: 56px; font-weight: 900; letter-spacing: 1px; line-height: 1; }
+#podnaslov { font-size: 30px; font-weight: 900; letter-spacing: 8px; }
+#aiOznaka { left: 50%; top: 182px; transform: translateX(-50%); font-size: 24px; font-weight: 800; background: rgba(0,0,0,.45); padding: 6px 18px; border-radius: 30px; white-space: nowrap; }
+
+/* meni poklona */
+#meni { left: 24px; top: 232px; width: 1032px; height: 92px; border-radius: 22px; background: linear-gradient(90deg, #c2185b, #ff4081 50%, #c2185b); border: 4px solid #fff3; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px #ff408188; }
+#meniTekst { font-size: 40px; font-weight: 900; text-align: center; text-shadow: 0 3px 0 #0005; transition: opacity .3s; }
+#meniTekst b { color: #ffe27a; }
+#meni.zlatan { background: linear-gradient(90deg, #b8860b, #ffd54a 50%, #b8860b); box-shadow: 0 0 50px #ffd54a; }
+#meni.zlatan #meniTekst { color: #3a2400; text-shadow: none; }
+
+/* staza */
+#staza { left: 24px; top: 340px; width: 1032px; height: 780px; border-radius: 26px; background: linear-gradient(90deg, #2e7d32, #388e3c); border: 6px solid #fff; overflow: hidden; }
+.ciljLinija { position: absolute; right: 60px; top: 0; bottom: 0; width: 26px; background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 26px 26px; z-index: 2; }
+.ciljTxt { position: absolute; right: 8px; top: 50%; transform: translateY(-50%) rotate(90deg); font-size: 30px; font-weight: 900; letter-spacing: 6px; z-index: 2; }
+#trake { position: absolute; inset: 0; }
+.traka { position: absolute; left: 0; right: 0; height: 128px; border-bottom: 3px dashed #ffffff55; }
+.traka:nth-child(odd) { background: #ffffff10; }
+.traka.vodi { background: #ffd54a2a; }
+.tIme { position: absolute; left: 14px; top: 8px; font-size: 26px; font-weight: 900; text-shadow: 0 2px 0 #0008; white-space: nowrap; z-index: 3; }
+.tIme i { font-style: normal; font-size: 22px; color: #ffe27a; margin-left: 8px; }
+.tKralj { position: absolute; left: 14px; bottom: 8px; font-size: 22px; font-weight: 800; color: #ffe27a; white-space: nowrap; max-width: 600px; overflow: hidden; text-overflow: ellipsis; z-index: 3; text-shadow: 0 2px 0 #0008; }
+.tZastava { position: absolute; top: 14px; left: 0; width: 150px; height: 100px; transition: left .7s cubic-bezier(.2,.9,.3,1.2); z-index: 4; }
+.tZastava svg { position: absolute; left: 10px; top: 4px; width: 126px; height: 84px; border-radius: 6px; box-shadow: 0 6px 12px #0007; animation: vijori 1.4s ease-in-out infinite; transform-origin: 0 50%; }
+.tZastava::before { content: ''; position: absolute; left: 4px; top: 0; width: 8px; height: 100px; background: #eee; border-radius: 4px; box-shadow: 0 2px 4px #0006; }
+.tZastava .mesto { position: absolute; left: 96px; top: -8px; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: #222; font-size: 26px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 6px #0006; }
+.traka.vodi .mesto { background: #ffd54a; }
+.tZastava.skok svg { animation: skok .5s ease-out, vijori 1.4s ease-in-out infinite; }
+.tPct { position: absolute; right: 100px; top: 44px; font-size: 30px; font-weight: 900; opacity: .85; z-index: 3; }
+.tPlus { position: absolute; top: 20px; font-size: 38px; font-weight: 900; color: #fff; text-shadow: 0 3px 0 #000a; z-index: 6; animation: plus 1.3s ease-out forwards; pointer-events: none; white-space: nowrap; }
+.tPlus.turbo { color: #40c4ff; } .tPlus.raketa, .tPlus.mega { color: #ffd54a; font-size: 48px; } .tPlus.nazad { color: #ff5252; }
+@keyframes plus { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-60px); } }
+@keyframes vijori { 50% { transform: skewY(-4deg) scaleX(.96); } }
+@keyframes skok { 40% { transform: scale(1.3) rotate(-6deg); } }
+
+/* zajednički cilj */
+#cilj { left: 24px; top: 1134px; width: 1032px; height: 92px; border-radius: 22px; background: rgba(0,0,0,.4); border: 4px solid #ffd54a; padding: 8px 18px; }
+.cTekst { font-size: 26px; font-weight: 800; }
+.cTekst b { color: #ffd54a; }
+.cTraka { position: relative; height: 34px; margin-top: 6px; border-radius: 17px; background: #ffffff22; overflow: hidden; }
+.cTraka i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #ffb300, #ffe27a); transition: width .6s; }
+.cTraka span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; color: #fff; text-shadow: 0 2px 0 #000a; }
+
+/* kako se igra */
+#kako { left: 24px; top: 1240px; width: 1032px; display: flex; gap: 12px; }
+.k { flex: 1; height: 100px; border-radius: 20px; background: #ffffff18; border: 3px solid #ffffff44; font-size: 25px; font-weight: 800; display: flex; align-items: center; gap: 12px; padding: 0 14px; line-height: 1.15; }
+.k span { display: block; }
+.k b { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #ffd54a; color: #3a2400; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+.k u { text-decoration: none; color: #ffe27a; }
+
+/* spiker */
+#spiker { left: 24px; top: 1356px; width: 1032px; min-height: 110px; border-radius: 22px; background: #fff; color: #1a2440; display: flex; align-items: center; gap: 14px; padding: 12px 20px; box-shadow: 0 6px 0 #0006; }
+.mik { font-size: 50px; }
+.eq { display: flex; gap: 4px; align-items: flex-end; height: 50px; width: 46px; flex: none; }
+.eq i { flex: 1; background: #1f5fb8; border-radius: 3px; height: 8px; transition: height .08s; }
+#balonTekst { font-size: 30px; font-weight: 800; line-height: 1.2; }
+
+/* feed poklona (desno, iznad komentara TikTok-a) */
+#feed { right: 24px; top: 1490px; width: 620px; display: flex; flex-direction: column; gap: 10px; }
+.f { display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,.6); border-radius: 18px; padding: 8px 14px; font-size: 26px; font-weight: 800; animation: ulaz .35s ease-out; border-left: 8px solid #ff4081; }
+.f svg { width: 54px; height: 36px; border-radius: 4px; flex: none; }
+.f.turbo { border-left-color: #40c4ff; } .f.raketa, .f.mega { border-left-color: #ffd54a; background: rgba(90,60,0,.85); }
+.f b { color: #ffe27a; } .f .sp { margin-left: auto; color: #7dff9b; white-space: nowrap; }
+@keyframes ulaz { from { transform: translateX(80px); opacity: 0; } }
+#pehari { left: 24px; top: 1490px; width: 400px; background: rgba(0,0,0,.45); border-radius: 18px; padding: 10px 16px; font-size: 24px; font-weight: 800; }
+#pehari .ph { display: flex; align-items: center; gap: 10px; margin: 4px 0; }
+#pehari svg { width: 42px; height: 28px; border-radius: 3px; }
+#pehari b { margin-left: auto; color: #ffd54a; }
+
+/* zlatni minut */
+#zlatno { left: 24px; top: 232px; width: 1032px; height: 92px; z-index: 8; border-radius: 22px; background: linear-gradient(90deg, #b8860b, #ffe27a 50%, #b8860b); color: #3a2400; display: flex; align-items: center; justify-content: center; gap: 20px; animation: puls .8s infinite; box-shadow: 0 0 60px #ffd54a; }
+#zlatno b { font-size: 44px; font-weight: 900; } #zlatno span { font-size: 28px; font-weight: 800; }
+#scena.zlatni #staza { border-color: #ffd54a; box-shadow: 0 0 60px #ffd54a; }
+@keyframes puls { 50% { transform: scale(1.02); } }
+
+/* raketa */
+#raketa { font-size: 140px; z-index: 20; left: -200px; transition: none; filter: drop-shadow(0 0 20px #ff9800); }
+#raketa.leti { animation: raketa 1.1s ease-in forwards; }
+@keyframes raketa { from { left: -200px; transform: rotate(45deg); } to { left: 1200px; transform: rotate(45deg); } }
+
+/* mega */
+#mega { inset: 0; z-index: 40; background: radial-gradient(circle, #ffe27acc, #b8860bee 70%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #3a2400; text-align: center; animation: megaUlaz .5s ease-out; }
+.mNaslov { font-size: 76px; font-weight: 900; }
+.mIme { font-size: 96px; font-weight: 900; max-width: 1000px; word-break: break-word; text-shadow: 0 6px 0 #fff8; }
+.mPoklon { font-size: 48px; font-weight: 800; margin-top: 20px; }
+@keyframes megaUlaz { from { transform: scale(.4); opacity: 0; } }
+
+/* pobednik */
+#pobednik { left: 90px; top: 420px; width: 900px; z-index: 35; background: rgba(6,21,51,.95); border: 8px solid #ffd54a; border-radius: 40px; padding: 30px; text-align: center; animation: megaUlaz .5s ease-out; }
+.pTitula { font-size: 70px; font-weight: 900; color: #ffd54a; }
+.pZastava { width: 420px; height: 280px; border-radius: 14px; margin: 20px auto; display: block; box-shadow: 0 10px 20px #000a; animation: vijori 1.4s ease-in-out infinite; }
+.pIme { font-size: 80px; font-weight: 900; }
+.pKralj { font-size: 38px; font-weight: 800; color: #ffe27a; margin-top: 12px; }
+
+/* pauza: zid slavnih */
+#pauza { left: 90px; top: 420px; width: 900px; z-index: 34; background: rgba(6,21,51,.95); border: 6px solid #ffd54a; border-radius: 40px; padding: 30px 40px; }
+.pzNaslov { font-size: 52px; font-weight: 900; color: #ffd54a; text-align: center; margin-bottom: 16px; }
+#pzLista .r { display: flex; font-size: 42px; font-weight: 800; padding: 10px 0; border-bottom: 2px solid #ffffff22; }
+#pzLista .r b { margin-left: auto; color: #ffd54a; }
+#pzSledeca { font-size: 40px; font-weight: 900; text-align: center; margin-top: 20px; }
+
+#veza { left: 0; right: 0; top: 0; background: #c62828; font-size: 30px; padding: 16px; text-align: center; z-index: 50; }
+#zvukDugme { left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 60; font-size: 40px; padding: 30px 50px; border-radius: 20px; border: 0; background: #ffd54a; font-weight: 900; cursor: pointer; }
